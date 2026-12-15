@@ -904,6 +904,7 @@ export function installTavilyTool(ctx, options = {}) {
 
   tools.register(defineTool({
     name: 'tavily_search',
+    host: 'independent',
     description: 'Search the web through the Tavily API. Returns ranked results with titles, URLs, snippets, relevance scores, and an optional generated answer. Supports basic/advanced depth, news topic with a freshness window, and domain allow/deny filters.',
     parameters: {
       query: { type: 'string', required: true, description: 'The search query.' },
@@ -956,6 +957,7 @@ export function installTavilyTool(ctx, options = {}) {
 
   tools.register(defineTool({
     name: 'tavily_extract',
+    host: 'independent',
     description: 'Extract complete content from one or more HTTP(S) URLs through Tavily. Use it to retrieve pages directly when a URL is known.',
     parameters: {
       urls: { type: 'array', required: true, items: { type: 'string' }, description: 'HTTP(S) URLs to extract.' },
@@ -976,6 +978,7 @@ export function installTavilyTool(ctx, options = {}) {
 
   tools.register(defineTool({
     name: 'tavily_map',
+    host: 'independent',
     description: 'Discover URLs in a website through Tavily without extracting their page content. Use it to inspect site structure before selecting pages to extract or crawl.',
     parameters: NAVIGATION_PARAMETERS,
     output: { schema: MAP_OUTPUT_SCHEMA, render: renderJson },
@@ -989,6 +992,7 @@ export function installTavilyTool(ctx, options = {}) {
 
   tools.register(defineTool({
     name: 'tavily_crawl',
+    host: 'independent',
     description: 'Crawl a website through Tavily and return the complete extracted content of discovered pages.',
     parameters: {
       ...NAVIGATION_PARAMETERS,
@@ -1011,6 +1015,7 @@ export function installTavilyTool(ctx, options = {}) {
 
   tools.register(defineTool({
     name: 'tavily_research',
+    host: 'independent',
     description: 'Run multi-source research through the Tavily Research API and return a synthesized, cited report. It starts an asynchronous research task and waits for it, so one call can return the finished report; if the wait runs out it returns the request id for tavily_get_research. Costs far more credits than tavily_search (mini 4-110, pro 15-250): use it when a written report is wanted, not for an ordinary lookup.',
     parameters: {
       input: { type: 'string', required: true, description: 'The research task or question to investigate, in full. `query` is accepted as an alias.' },
@@ -1081,6 +1086,7 @@ export function installTavilyTool(ctx, options = {}) {
 
   tools.register(defineTool({
     name: 'tavily_get_research',
+    host: 'independent',
     description: 'Retrieve a Tavily research task by request id: its status while it runs, and the full cited report once it has completed. Use it after tavily_research returns a task that is still running.',
     parameters: {
       request_id: { type: 'string', required: true, description: 'The requestId returned by tavily_research.' },

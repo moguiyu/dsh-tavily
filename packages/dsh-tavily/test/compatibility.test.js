@@ -68,6 +68,8 @@ const BASELINE_LINES = [
   '0.2.0-0',
   '0.2.1-0',
   '0.2.2-0',
+  '0.2.3-0',
+  '0.3.0-0',
 ]
 
 test('the declared span never shrinks silently', () => {

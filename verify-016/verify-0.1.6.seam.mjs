@@ -1,7 +1,7 @@
 /**
- * Live seam verification against the harness line this machine actually runs
- * (resolved through ~/.dsh/profiles/node_modules, so it follows whatever line
- * is installed — 0.1.7-rc.2 at the time of writing) and the working tree's
+ * Live seam verification against the harness line resolved from
+ * `verify-016/node_modules/@deepseek-ai` (point that at a scratch DSH tree or
+ * the profile's `@deepseek-ai` link) and the working tree's
  * `packages/dsh-tavily`.
  *
  * Setup (one-time, the symlink dir is git-ignored). The plugin link must point
@@ -14,10 +14,15 @@
  *   ln -sfn "$PWD/packages/dsh-tavily" verify-016/node_modules/@moguiyu/dsh-tavily
  *   node verify-016/verify-0.1.6.seam.mjs
  *
- * Boots the real ToolRuntime / SystemPrompt / webServer of the running harness
- * line, then checks the gates that are checkable without a browser: the six
- * Tavily tools register on the real tool runtime, `web_search` is never
- * involved, and the plugin injects neither the web seam nor the loader seam.
+ * For a scratch harness tree, give the plugin copy its own
+ * `node_modules/@deepseek-ai` link to that same tree, so both sides resolve the
+ * same harness line.
+ *
+ * Boots the real ToolRuntime / SystemPrompt of the running harness line with a
+ * recording webServer seam, then checks the gates that are checkable without a
+ * browser: the six Tavily tools register on the real tool runtime,
+ * `web_search` is never involved, and the plugin injects neither the web seam
+ * nor the loader seam.
  *
  * The loader seam matters: it existed only so the switch could restart the
  * composing row, which on 0.1.6 re-mounted the fiber into a scope the agent
@@ -41,8 +46,16 @@ console.log('DSH_HOME=' + home)
 
 const { Context } = await import('@deepseek-ai/cordis')
 const { default: SettingsProvider } = await import('@deepseek-ai/dsh-settings')
-const { default: SystemPrompt } = await import('@deepseek-ai/dsh-system-prompt')
-const { default: ToolRuntime } = await import('@deepseek-ai/dsh-tools')
+const systemPromptModule = await import('@deepseek-ai/dsh-system-prompt')
+const SystemPrompt = systemPromptModule.default ?? systemPromptModule.SystemPrompt
+const toolsModule = await import('@deepseek-ai/dsh-tools')
+const ToolRuntime = toolsModule.ToolRuntime ?? toolsModule.default
+let NativeRegistry
+try {
+  NativeRegistry = await import('@deepseek-ai/dsh-tool-registry-native')
+} catch (error) {
+  if (error?.code !== 'ERR_MODULE_NOT_FOUND') throw error
+}
 const combined = await import('@moguiyu/dsh-tavily')
 const cordisPkg = (await import('@deepseek-ai/cordis/package.json', { with: { type: 'json' } })).default
 
@@ -57,6 +70,7 @@ const HARNESS = harnessVersions['@deepseek-ai/dsh-settings']
 
 const combinedPkg = (await import('@moguiyu/dsh-tavily/package.json', { with: { type: 'json' } })).default
 const combinedDir = fileURLToPath(new URL('node_modules/@moguiyu/dsh-tavily', import.meta.url))
+const repoRoot = fileURLToPath(new URL('..', import.meta.url))
 
 console.log('harness line: ' + HARNESS +
   '  (' + HARNESS_DEPS.map((d) => d + ' ' + harnessVersions['@deepseek-ai/' + d]).join(', ') + ')')
@@ -81,14 +95,26 @@ const ctx = new Context()
 const routes = new Map()
 const restartCalls = []
 
+const systemPromptInject = Array.isArray(SystemPrompt.inject) ? SystemPrompt.inject : []
+if (systemPromptInject.includes('sessionProjections')) {
+  await ctx.plugin({
+    name: 'session-projections-test',
+    apply(inner) {
+      inner.provide('sessionProjections', {
+        register: async () => ({ stateOf: () => undefined, dispose: () => {} }),
+      })
+    },
+  })
+}
 await ctx.plugin(SystemPrompt, {})
 await ctx.plugin(ToolRuntime, {})
+if (NativeRegistry !== undefined) await ctx.plugin(NativeRegistry)
 await ctx.plugin({
   name: 'web-server-test',
   apply(inner) {
     inner.provide('webServer', {
       register(route) {
-        routes.set(route.path, route.handler)
+        routes.set(route.path, route)
         return () => routes.delete(route.path)
       },
     })
@@ -178,9 +204,7 @@ if (settingsIsRecording) {
 // harness we just booted. A new host tuple does NOT cascade through prerelease
 // comparators, so this fails the moment a line ships undeclared — which is
 // exactly what happened when 0.1.6 landed.
-const harnessRequire = createRequire(join(process.env.HOME, '.dsh/profiles/node_modules/@deepseek-ai/dsh-settings/package.json'))
-const semver = harnessRequire('semver')
-const repoRoot = fileURLToPath(new URL('..', import.meta.url))
+const semver = createRequire(join(repoRoot, 'packages/dsh-tavily/package.json'))('semver')
 check('repo peer ranges accept the running ' + HARNESS, () => {
   const pkg = JSON.parse(readFileSync(join(repoRoot, 'packages/dsh-tavily', 'package.json'), 'utf8'))
   for (const [dep, range] of Object.entries(pkg.peerDependencies ?? {})) {
@@ -190,9 +214,26 @@ check('repo peer ranges accept the running ' + HARNESS, () => {
     assert.ok(semver.satisfies(running, range), pkg.name + ': ' + dep + '@' + running + ' does not satisfy "' + range + '"')
   }
 })
+check('repo cordis range accepts the running cordis ' + cordisPkg.version, () => {
+  const pkg = JSON.parse(readFileSync(join(repoRoot, 'packages/dsh-tavily', 'package.json'), 'utf8'))
+  const range = pkg.peerDependencies?.['@deepseek-ai/cordis']
+  assert.ok(range, 'no @deepseek-ai/cordis peer range declared')
+  assert.ok(semver.satisfies(cordisPkg.version, range),
+    pkg.name + ': @deepseek-ai/cordis@' + cordisPkg.version + ' does not satisfy "' + range + '"')
+})
+if (semver.satisfies(HARNESS, '^0.3.0-0')) {
+  check('all six Tavily tools declare an independent execution host', () => {
+    for (const n of TOOL_NAMES) assert.equal(tools.get(n)?.host, 'independent', n)
+  })
+}
 
 check('key and usage routes registered on the real webServer seam', () => {
   for (const p of ['/api/tavily-usage', '/api/tavily-manager']) assert.ok(routes.has(p), p)
+})
+check('key and usage routes keep authenticated access', () => {
+  for (const p of ['/api/tavily-usage', '/api/tavily-manager']) {
+    assert.notEqual(routes.get(p).auth, 'anonymous', p)
+  }
 })
 check('no tool-switch route exists', () => {
   for (const p of ['/api/tavily-tool', '/api/tavily-toggle']) assert.equal(routes.has(p), false, p)
