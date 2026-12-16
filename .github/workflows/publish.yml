@@ -10,7 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -19,10 +18,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          registry-url: https://registry.npmjs.org
 
-      # Trusted publishing needs npm CLI >= 11.5.1; Node 22 ships npm 10.x.
-      - name: Ensure npm CLI supports trusted publishing
-        run: npm install -g npm@11.6.2
+      # Staged publishing needs npm CLI >= 11.15.0; Node 22 ships npm 10.x.
+      - name: Ensure npm CLI supports staged publishing
+        run: npm install -g npm@11.21.3
 
       - name: Install dependencies
         run: npm ci
@@ -66,16 +66,15 @@ jobs:
       # them, and their dependency ranges could stay behind the contract, which
       # is exactly how the tool-level switch broke. Nothing to order any more.
       #
-      # Trusted publishing (OIDC). The npm trusted publisher is configured for
-      # moguiyu/dsh-tavily + publish.yml; `npm publish` authenticates with the
-      # GitHub OIDC token, so no NPM_TOKEN secret is used. Provenance is
-      # generated automatically for a public repo and public package.
+      # Trusted publishing (OIDC) is currently blocked for this repository:
+      # it was created after 2026-07-15, so GitHub's OIDC subject uses the
+      # immutable format, and npm's token-exchange endpoint returns 404
+      # "package not found" (npm/cli#9969). Until that is fixed, stage with the
+      # existing granular NPM_TOKEN; a maintainer approves the staged package
+      # with 2FA. The trusted publisher stays configured for the return to OIDC.
       - name: Publish @moguiyu/dsh-tavily
-        # actions/setup-node exports a placeholder NODE_AUTH_TOKEN when
-        # registry-url is configured; npm 11 can treat that as a real token
-        # and skip OIDC trusted publishing. Clear it explicitly.
         env:
-          NODE_AUTH_TOKEN: ''
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           PKG=@moguiyu/dsh-tavily
           DIR=./packages/dsh-tavily
@@ -83,5 +82,5 @@ jobs:
           if npm view "$PKG@$VER" version >/dev/null 2>&1; then
             echo "::notice::$PKG@$VER already published; skipping"
           else
-            npm publish $DIR --access public
+            npm stage publish "$DIR"
           fi
