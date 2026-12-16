@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -19,6 +20,10 @@ jobs:
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
+
+      # Trusted publishing needs npm CLI >= 11.5.1; Node 22 ships npm 10.x.
+      - name: Ensure npm CLI supports trusted publishing
+        run: npm install -g npm@11.6.2
 
       - name: Install dependencies
         run: npm ci
@@ -62,12 +67,10 @@ jobs:
       # them, and their dependency ranges could stay behind the contract, which
       # is exactly how the tool-level switch broke. Nothing to order any more.
       #
-      # NOT YET MIGRATED to OIDC trusted publishing. That needs the trusted
-      # publisher configured on npmjs.com FIRST (repository moguiyu/dsh-tavily,
-      # workflow filename publish.yml), plus `id-token: write` here and an npm
-      # CLI >= 11.5.1 — node 22 ships npm 10.9.x, so node-version must also go
-      # to 24 or npm must be upgraded. Doing it in the reverse order breaks the
-      # publish. It also earns the provenance attestation the package lacks.
+      # Trusted publishing (OIDC). The npm trusted publisher is configured for
+      # moguiyu/dsh-tavily + publish.yml; `npm publish` authenticates with the
+      # GitHub OIDC token, so no NPM_TOKEN secret is used. Provenance is
+      # generated automatically for a public repo and public package.
       - name: Publish @moguiyu/dsh-tavily
         run: |
           PKG=@moguiyu/dsh-tavily
@@ -78,5 +81,3 @@ jobs:
           else
             npm publish $DIR --access public
           fi
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
