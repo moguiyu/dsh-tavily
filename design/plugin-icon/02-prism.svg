@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-labelledby="title">
+  <title id="title">dsh-tavily — Prism</title>
+  <defs>
+    <linearGradient id="pr-pine" x1="12" y1="7" x2="28" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C7D6A"/>
+      <stop offset="1" stop-color="#1BA389"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#pr-pine)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7.3 18H11.5" stroke-width="2.8"/>
+    <path d="M13.6 10 26.5 18 13.6 26Z" fill="url(#pr-pine)" stroke-width="2.6"/>
+    <path d="M26 18 30.8 9.9M26 18H31.2M26 18 30.8 26.1" stroke-width="2.2"/>
+  </g>
+  <circle cx="6.4" cy="18" r="2.5" fill="#C6812E"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-labelledby="title">
+  <title id="title">dsh-tavily — T-Stack</title>
+  <defs>
+    <linearGradient id="ts-pine" x1="5" y1="10" x2="26" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C7D6A"/>
+      <stop offset="1" stop-color="#1BA389"/>
+    </linearGradient>
+  </defs>
+  <g fill="#63D6B7">
+    <rect x="7.1" y="7.1" width="24.4" height="8.2" rx="4.1"/>
+    <rect x="15.8" y="14.2" width="7" height="12" rx="3.5"/>
+  </g>
+  <g fill="#2DB89D">
+    <rect x="5.8" y="8.4" width="24.4" height="8.2" rx="4.1"/>
+    <rect x="14.5" y="15.5" width="7" height="12" rx="3.5"/>
+  </g>
+  <g fill="url(#ts-pine)">
+    <rect x="4.5" y="9.7" width="24.4" height="8.2" rx="4.1"/>
+    <rect x="13.2" y="16.8" width="7" height="12" rx="3.5"/>
+  </g>
+</svg>

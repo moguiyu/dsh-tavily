@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dsh-tavily — plugin icon studies</title>
+<style>
+  :root {
+    --bg: #101113;
+    --panel: #17191c;
+    --line: #2a2d31;
+    --ink: #f2f1eb;
+    --muted: #969b9f;
+    --faint: #676d72;
+    --mint: #67d9bc;
+    --amber: #e4ad5d;
+    --tile: #22252a;
+    --tile-line: rgba(255, 255, 255, .07);
+    --tile-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+    --pill: #1c3933;
+    --pill-ink: #8ae4cd;
+  }
+  body.light {
+    --bg: #f1eee6;
+    --panel: #fbfaf6;
+    --line: #dedacf;
+    --ink: #1c2925;
+    --muted: #626b66;
+    --faint: #8d928b;
+    --mint: #128973;
+    --amber: #b67528;
+    --tile: #fbfaf6;
+    --tile-line: rgba(28, 41, 37, .12);
+    --tile-shadow: 0 1px 2px rgba(28, 41, 37, .08);
+    --pill: #e2eee8;
+    --pill-ink: #126c5b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 1680px;
+    min-height: 900px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+  .sheet { padding: 54px 64px 38px; min-height: 900px; display: flex; flex-direction: column; }
+  .top { display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 30px; }
+  .eyebrow {
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--mint); margin: 0 0 14px 2px; font-weight: 600;
+  }
+  h1 { margin: 0; font-size: 48px; line-height: 1.02; letter-spacing: -.035em; font-weight: 620; }
+  h1 span { color: var(--muted); font-weight: 420; }
+  .meta { display: flex; gap: 30px; align-items: flex-end; padding-bottom: 5px; }
+  .meta-block { padding-left: 18px; border-left: 1px solid var(--line); }
+  .meta-k { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; }
+  .meta-v { font-size: 15px; color: var(--ink); font-weight: 520; white-space: nowrap; }
+  .rule { height: 1px; background: var(--line); }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; padding-top: 24px; flex: 1; }
+  .card {
+    position: relative; display: flex; flex-direction: column;
+    min-height: 610px; padding: 24px 22px 22px; border: 1px solid var(--line);
+    border-radius: 24px; background: var(--panel); overflow: hidden;
+  }
+  .card.recommended { border-color: color-mix(in srgb, var(--mint) 45%, var(--line)); }
+  .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .num { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 13px; color: var(--mint); font-weight: 600; letter-spacing: .08em; }
+  .pill { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--pill-ink); background: var(--pill); padding: 6px 9px 5px; border-radius: 999px; font-weight: 600; }
+  .name { margin: 0; font-size: 26px; font-weight: 610; letter-spacing: -.025em; line-height: 1.1; }
+  .idea { margin: 9px 0 0; min-height: 63px; font-size: 14.5px; line-height: 1.42; color: var(--muted); letter-spacing: -.004em; }
+  .stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 17px; margin-top: 14px; flex: 1; }
+  .tile { flex: none; display: flex; align-items: center; justify-content: center; background: var(--tile); border: 1px solid var(--tile-line); box-shadow: var(--tile-shadow); border-radius: 34px; width: 156px; height: 156px; }
+  .tile img { display: block; width: 106px; height: 106px; }
+  .actual { display: flex; flex-direction: row; gap: 12px; align-items: center; }
+  .actual-label { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 9px; line-height: 1; letter-spacing: .11em; text-transform: uppercase; color: var(--faint); }
+  .actual-row { display: flex; align-items: center; gap: 12px; }
+  .tile.small { width: 46px; height: 46px; border-radius: 12px; }
+  .tile.small img { width: 31px; height: 31px; }
+  .bare { display: block; width: 23px; height: 23px; }
+  .note { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; margin-top: 15px; }
+  .trait { font-size: 12px; font-weight: 550; color: var(--ink); letter-spacing: .005em; }
+  .trait span { color: var(--faint); font-weight: 430; }
+  .swatch { display: flex; gap: 4px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); }
+  .dot.amber { background: var(--amber); }
+  .dot.dim { opacity: .33; }
+  footer { display: flex; align-items: center; justify-content: space-between; padding-top: 24px; }
+  .foot-note { font-size: 12px; color: var(--faint); letter-spacing: .005em; }
+  .foot-mono { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 10px; color: var(--faint); letter-spacing: .08em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="top">
+      <div>
+        <p class="eyebrow">DSH plugin / icon study</p>
+        <h1>Five ways to draw <span>the search signal.</span></h1>
+      </div>
+      <div class="meta">
+        <div class="meta-block"><div class="meta-k">Plugin</div><div class="meta-v">dsh-tavily</div></div>
+        <div class="meta-block"><div class="meta-k">Canvas</div><div class="meta-v">36 × 36 SVG</div></div>
+        <div class="meta-block"><div class="meta-k">Survey</div><div class="meta-v">5 directions</div></div>
+      </div>
+    </header>
+    <div class="rule"></div>
+    <section class="grid">
+      <article class="card recommended">
+        <div class="card-head"><div class="num">01</div><div class="pill">Recommended</div></div>
+        <h2 class="name">Beacon</h2>
+        <p class="idea">A lens around a guiding star. Search that ends in a clear answer.</p>
+        <div class="stage">
+          <div class="tile"><img src="01-beacon.svg" alt="Beacon icon"></div>
+          <div class="actual"><div class="actual-label">Actual size</div><div class="actual-row"><div class="tile small"><img src="01-beacon.svg" alt=""></div><img class="bare" src="01-beacon.svg" alt=""></div></div>
+        </div>
+        <div class="note"><div class="trait">Direct <span>·</span> highest recall</div><div class="swatch"><i class="dot"></i><i class="dot amber"></i></div></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><div class="num">02</div><div></div></div>
+        <h2 class="name">Prism</h2>
+        <p class="idea">One query enters. A fan of sources leaves. Research as refraction.</p>
+        <div class="stage">
+          <div class="tile"><img src="02-prism.svg" alt="Prism icon"></div>
+          <div class="actual"><div class="actual-label">Actual size</div><div class="actual-row"><div class="tile small"><img src="02-prism.svg" alt=""></div><img class="bare" src="02-prism.svg" alt=""></div></div>
+        </div>
+        <div class="note"><div class="trait">Distinctive <span>·</span> most ownable</div><div class="swatch"><i class="dot"></i><i class="dot amber"></i></div></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><div class="num">03</div><div></div></div>
+        <h2 class="name">Sonar</h2>
+        <p class="idea">Pulses leave a single origin. Live discovery, wider with every pass.</p>
+        <div class="stage">
+          <div class="tile"><img src="03-sonar.svg" alt="Sonar icon"></div>
+          <div class="actual"><div class="actual-label">Actual size</div><div class="actual-row"><div class="tile small"><img src="03-sonar.svg" alt=""></div><img class="bare" src="03-sonar.svg" alt=""></div></div>
+        </div>
+        <div class="note"><div class="trait">Kinetic <span>·</span> lightest mass</div><div class="swatch"><i class="dot"></i><i class="dot amber"></i></div></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><div class="num">04</div><div></div></div>
+        <h2 class="name">Atlas</h2>
+        <p class="idea">A wireframe globe inside the lens. Search the whole web, not one page.</p>
+        <div class="stage">
+          <div class="tile"><img src="04-atlas.svg" alt="Atlas icon"></div>
+          <div class="actual"><div class="actual-label">Actual size</div><div class="actual-row"><div class="tile small"><img src="04-atlas.svg" alt=""></div><img class="bare" src="04-atlas.svg" alt=""></div></div>
+        </div>
+        <div class="note"><div class="trait">Descriptive <span>·</span> broadest meaning</div><div class="swatch"><i class="dot"></i></div></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><div class="num">05</div><div></div></div>
+        <h2 class="name">Folio</h2>
+        <p class="idea">Retrieved pages stack into one research spark. Depth made calm.</p>
+        <div class="stage">
+          <div class="tile"><img src="05-folio.svg" alt="Folio icon"></div>
+          <div class="actual"><div class="actual-label">Actual size</div><div class="actual-row"><div class="tile small"><img src="05-folio.svg" alt=""></div><img class="bare" src="05-folio.svg" alt=""></div></div>
+        </div>
+        <div class="note"><div class="trait">Research-first <span>·</span> warmest</div><div class="swatch"><i class="dot"></i><i class="dot amber"></i></div></div>
+      </article>
+    </section>
+    <footer>
+      <div class="foot-note">Transparent marks only; the tile is shown for context, never baked into the SVG. Checked enlarged and at row size.</div>
+      <div class="foot-mono">36 × 36 · self-contained · ≤ 256 KiB</div>
+    </footer>
+  </main>
+</body>
+</html>

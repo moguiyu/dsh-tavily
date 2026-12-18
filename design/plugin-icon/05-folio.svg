@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-labelledby="title">
+  <title id="title">dsh-tavily — Folio</title>
+  <defs>
+    <linearGradient id="fo-pine" x1="7" y1="11" x2="23" y2="31" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C7D6A"/>
+      <stop offset="1" stop-color="#1BA389"/>
+    </linearGradient>
+  </defs>
+  <rect x="11.8" y="5.2" width="15.8" height="18.6" rx="3.6" fill="#63D6B7"/>
+  <rect x="9.2" y="8.2" width="15.8" height="18.6" rx="3.6" fill="#2DB89D"/>
+  <rect x="6.6" y="11.2" width="15.8" height="18.6" rx="3.8" fill="url(#fo-pine)"/>
+  <path d="M14.5 16.1C15.05 18.8 16.2 19.95 18.9 20.5C16.2 21.05 15.05 22.2 14.5 24.9C13.95 22.2 12.8 21.05 10.1 20.5C12.8 19.95 13.95 18.8 14.5 16.1Z" fill="#F3E6C4"/>
+</svg>

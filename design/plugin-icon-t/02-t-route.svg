@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-labelledby="title">
+  <title id="title">dsh-tavily — T-Route</title>
+  <defs>
+    <linearGradient id="tr-pine" x1="6" y1="6" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C7D6A"/>
+      <stop offset="1" stop-color="#1BA389"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#tr-pine)" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 11.4H8.1M18 11.4H27.9M18 11.4V27.5"/>
+    <path d="M10.8 8 7 11.4 10.8 14.8M25.2 8 29 11.4 25.2 14.8M14.6 24.3 18 28.3 21.4 24.3"/>
+  </g>
+  <circle cx="18" cy="11.4" r="2.1" fill="#C6812E"/>
+</svg>

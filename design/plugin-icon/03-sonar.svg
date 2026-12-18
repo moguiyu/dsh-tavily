@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-labelledby="title">
+  <title id="title">dsh-tavily — Sonar</title>
+  <defs>
+    <linearGradient id="so-pine" x1="7" y1="8" x2="28" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C7D6A"/>
+      <stop offset="1" stop-color="#1BA389"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#so-pine)" stroke-linecap="round">
+    <path d="M7.23 8.05A16.5 16.5 0 0 1 26.04 28.57" stroke-width="2.4"/>
+    <path d="M8.19 13.47A11 11 0 0 1 20.73 27.15" stroke-width="2.6"/>
+    <path d="M9.13 18.79A5.6 5.6 0 0 1 15.51 25.75" stroke-width="2.8"/>
+  </g>
+  <circle cx="10.1" cy="24.3" r="2.6" fill="#C6812E"/>
+</svg>

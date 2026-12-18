@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-labelledby="title">
+  <title id="title">dsh-tavily — Atlas</title>
+  <defs>
+    <linearGradient id="at-pine" x1="5" y1="4" x2="31" y2="31" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C7D6A"/>
+      <stop offset="1" stop-color="#1BA389"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round">
+    <circle cx="15.25" cy="15.25" r="9.25" stroke="url(#at-pine)" stroke-width="3.1"/>
+    <path d="M21.8 21.8 28.5 28.5" stroke="url(#at-pine)" stroke-width="3.4"/>
+    <ellipse cx="15.25" cy="15.25" rx="3.7" ry="7" stroke="#1AA086" stroke-width="2"/>
+    <path d="M8.6 15.25H21.9" stroke="#1AA086" stroke-width="2"/>
+  </g>
+</svg>

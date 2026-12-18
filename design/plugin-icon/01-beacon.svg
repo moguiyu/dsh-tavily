@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-labelledby="title">
+  <title id="title">dsh-tavily — Beacon</title>
+  <defs>
+    <linearGradient id="bt-pine" x1="4" y1="4" x2="31" y2="31" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C7D6A"/>
+      <stop offset="1" stop-color="#1BA389"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#bt-pine)" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="15.25" cy="15.25" r="9.25" stroke-width="3.1"/>
+    <path d="M21.8 21.8 28.5 28.5" stroke-width="3.4"/>
+  </g>
+  <path d="M15.25 9.9C15.8 13.2 17.35 14.85 20.6 15.25C17.35 15.8 15.8 17.35 15.25 20.6C14.7 17.35 13.15 15.8 9.9 15.25C13.15 14.85 14.7 13.2 15.25 9.9Z" fill="#C6812E"/>
+</svg>
