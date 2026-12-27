@@ -221,7 +221,10 @@ check('repo cordis range accepts the running cordis ' + cordisPkg.version, () =>
   assert.ok(semver.satisfies(cordisPkg.version, range),
     pkg.name + ': @deepseek-ai/cordis@' + cordisPkg.version + ' does not satisfy "' + range + '"')
 })
-if (semver.satisfies(HARNESS, '^0.3.0-0')) {
+// ToolDefinition.host exists from 0.3.0 on. Compare by lower bound, not a
+// caret list, so a new host tuple (0.4.0-rc.1 added 2026-12-27) does not
+// silently skip the assertion.
+if (semver.gte(HARNESS, '0.3.0-0')) {
   check('all six Tavily tools declare an independent execution host', () => {
     for (const n of TOOL_NAMES) assert.equal(tools.get(n)?.host, 'independent', n)
   })
